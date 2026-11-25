@@ -1,19 +1,19 @@
 const EventEmitter = require('events');
 const myEmitter = new EventEmitter();
 
-myEmitter.on('greet', (loginMessage) => {
+myEmitter.on('login', (loginMessage) => {
     console.log(`Welcome, ${loginMessage}! You have logged in successfully.`);
 
     setTimeout(() => {
-        console.log("setTimeout: Greet task completed after 2 seconds");
+        console.log("setTimeout: Login task completed after 2 seconds");
     }, 2000);
 
     setImmediate(() => {
-        console.log("setImmediate: Greet task is ready");
+        console.log("setImmediate: Login task is ready");
     });
 
     process.nextTick(() => {
-        console.log("nextTick: Checking greet task status");
+        console.log("nextTick: Checking login task status");
     });
 });
 
@@ -33,7 +33,7 @@ myEmitter.on('assignment', (assignmentMessage) => {
     });
 });
 
-myEmitter.on('Logout', (LogoutMessage) => {
+myEmitter.on('logout', (LogoutMessage) => {
     console.log(`Goodbye, ${LogoutMessage}! You have Logged out Successfully.`);
 
     setTimeout(() => {
@@ -64,7 +64,7 @@ myEmitter.on('exit', (exitMessage) => {
         console.log("nextTick: Checking exit status");
     });
 });
-myEmitter.emit('greet', '2nd year CSE(DS) student');
+myEmitter.emit('login', '2nd year CSE(DS) student');
 myEmitter.emit('assignment', '2nd year CSE(DS) student');
-myEmitter.emit('Logout', '2nd year CSE(DS) student');
+myEmitter.emit('logout', '2nd year CSE(DS) student');
 myEmitter.emit('exit', '2nd year CSE(DS) student');
